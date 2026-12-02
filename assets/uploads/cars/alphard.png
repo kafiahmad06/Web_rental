@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="100%">
+  <defs>
+    <filter id="alpGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="alpShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+
+    <!-- Deep Phantom Black Metallic -->
+    <linearGradient id="alphardPaint" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#1E293B"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <linearGradient id="alphardChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="70%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <linearGradient id="alphardGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="#0F172A" stop-opacity="0.95"/>
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="480" cy="435" rx="410" ry="25" fill="#38BDF8" opacity="0.25" filter="url(#alpShadow)"/>
+  <ellipse cx="480" cy="435" rx="360" ry="18" fill="#000000" opacity="0.75" filter="url(#alpShadow)"/>
+
+  <!-- ALPHARD BODY (VIP LUXURY MPV / HIGH ROOFLINE) -->
+  <g id="alphard-body">
+    <!-- Main Boxy Executive Stance -->
+    <path d="M120 375 
+             L 125 240 
+             C 130 190, 180 145, 260 140 
+             L 660 140 
+             C 740 142, 800 170, 830 215 
+             L 865 270 
+             C 885 290, 895 315, 885 345 
+             L 875 375 
+             L 795 375 
+             C 785 330, 745 300, 690 305 
+             C 635 310, 595 345, 595 375 
+             L 375 375 
+             C 365 330, 325 300, 270 305 
+             C 215 310, 175 345, 175 375 
+             Z" 
+          fill="url(#alphardPaint)" stroke="#334155" stroke-width="2" />
+
+    <!-- Massive Chrome Grille & Front Fascia (Signature Alphard Shield) -->
+    <g transform="translate(815, 230)">
+      <path d="M0 0 L55 35 L45 110 L-10 110 Z" fill="url(#alphardChrome)" />
+      <!-- Chrome Slats -->
+      <line x1="5" y1="20" x2="50" y2="45" stroke="#FFFFFF" stroke-width="3" />
+      <line x1="5" y1="40" x2="48" y2="65" stroke="#FFFFFF" stroke-width="3" />
+      <line x1="0" y1="60" x2="44" y2="85" stroke="#FFFFFF" stroke-width="3" />
+      <line x1="-5" y1="80" x2="40" y2="105" stroke="#FFFFFF" stroke-width="3" />
+      <!-- Triple LED Projector Headlights -->
+      <polygon points="10,-5 55,20 45,45 5,30" fill="#020617" stroke="#38BDF8" stroke-width="1.5" />
+      <circle cx="20" cy="18" r="5" fill="#FFFFFF" filter="url(#alpGlow)" />
+      <circle cx="34" cy="24" r="5" fill="#FFFFFF" filter="url(#alpGlow)" />
+      <circle cx="46" cy="30" r="4" fill="#38BDF8" filter="url(#alpGlow)" />
+    </g>
+
+    <!-- Executive Privacy Tint Windows -->
+    <path d="M230 152 L 670 152 C 730 154, 780 180, 810 220 L 710 225 L 200 225 Z" fill="url(#alphardGlass)" />
+    <polygon points="350,152 370,152 360,225 340,225" fill="#020617" />
+    <polygon points="520,152 540,152 530,225 510,225" fill="#020617" />
+
+    <!-- Alphard Chrome Window Z-Shaped Signature Trim -->
+    <path d="M195 228 L 710 228 L 760 195 L 815 220" stroke="url(#alphardChrome)" stroke-width="4" fill="none" />
+
+    <!-- VIP Executive Emblem -->
+    <g transform="translate(420, 260)">
+      <rect x="0" y="0" width="34" height="12" rx="3" fill="#D97706" />
+      <text x="5" y="9" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#FFFFFF">ALPHARD</text>
+    </g>
+  </g>
+
+  <!-- LUXURY MULTI-SPOKE TURBINE WHEELS -->
+  <g transform="translate(270, 368)">
+    <circle cx="0" cy="0" r="62" fill="#0F172A" stroke="#1E293B" stroke-width="4" />
+    <circle cx="0" cy="0" r="48" fill="#020617" stroke="url(#alphardChrome)" stroke-width="3" />
+    <!-- 15 Multi-Spoke Turbine Pattern -->
+    <g stroke="url(#alphardChrome)" stroke-width="2.5">
+      <line x1="0" y1="0" x2="0" y2="-45" />
+      <line x1="0" y1="0" x2="26" y2="-37" />
+      <line x1="0" y1="0" x2="43" y2="-15" />
+      <line x1="0" y1="0" x2="43" y2="15" />
+      <line x1="0" y1="0" x2="26" y2="37" />
+      <line x1="0" y1="0" x2="0" y2="45" />
+      <line x1="0" y1="0" x2="-26" y2="37" />
+      <line x1="0" y1="0" x2="-43" y2="15" />
+      <line x1="0" y1="0" x2="-43" y2="-15" />
+      <line x1="0" y1="0" x2="-26" y2="-37" />
+    </g>
+    <circle cx="0" cy="0" r="14" fill="url(#alphardChrome)" />
+    <circle cx="0" cy="0" r="5" fill="#D97706" />
+  </g>
+
+  <g transform="translate(690, 368)">
+    <circle cx="0" cy="0" r="62" fill="#0F172A" stroke="#1E293B" stroke-width="4" />
+    <circle cx="0" cy="0" r="48" fill="#020617" stroke="url(#alphardChrome)" stroke-width="3" />
+    <g stroke="url(#alphardChrome)" stroke-width="2.5">
+      <line x1="0" y1="0" x2="0" y2="-45" />
+      <line x1="0" y1="0" x2="26" y2="-37" />
+      <line x1="0" y1="0" x2="43" y2="-15" />
+      <line x1="0" y1="0" x2="43" y2="15" />
+      <line x1="0" y1="0" x2="26" y2="37" />
+      <line x1="0" y1="0" x2="0" y2="45" />
+      <line x1="0" y1="0" x2="-26" y2="37" />
+      <line x1="0" y1="0" x2="-43" y2="15" />
+      <line x1="0" y1="0" x2="-43" y2="-15" />
+      <line x1="0" y1="0" x2="-26" y2="-37" />
+    </g>
+    <circle cx="0" cy="0" r="14" fill="url(#alphardChrome)" />
+    <circle cx="0" cy="0" r="5" fill="#D97706" />
+  </g>
+</svg>

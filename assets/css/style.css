@@ -1,0 +1,1311 @@
+/* ==============================================================
+   AUTORIA RENTAL CAR - MAIN STYLESHEET
+   Palet Warna: Biru Tua (#0B192C, #1E3E62), Putih, Aksen Biru Muda (#008DDA, #41C9E2)
+   ============================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #0F172A;
+    --primary-dark: #020617;
+    --primary-light: #1E293B;
+    --accent: #0284C7;
+    --accent-light: #38BDF8;
+    --accent-subtle: #E0F2FE;
+    --secondary: #64748B;
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    --light-bg: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    --shadow-hover: 0 16px 32px -4px rgba(15, 23, 42, 0.12);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    background-color: var(--light-bg);
+    overflow-x: clip;
+    line-height: 1.6;
+}
+
+/* Typography Helpers */
+.fw-semibold { font-weight: 600; }
+.fw-bold { font-weight: 700; }
+.fw-extrabold { font-weight: 800; }
+.fs-7 { font-size: 0.85rem; }
+.fs-8 { font-size: 0.75rem; }
+
+/* Navbar */
+.navbar-custom {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #FFFFFF !important;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand span {
+    color: var(--accent-light);
+}
+
+.nav-link {
+    color: #CBD5E1 !important;
+    font-weight: 500;
+    padding: 0.6rem 1rem !important;
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #FFFFFF !important;
+}
+
+.nav-link.active {
+    color: var(--accent-light) !important;
+}
+
+/* Hero Section dengan Foto Background Otomotif Mewah & Overlay Gradasi */
+.hero-section {
+    background: linear-gradient(135deg, rgba(11, 19, 37, 0.90) 0%, rgba(15, 23, 42, 0.82) 45%, rgba(11, 30, 58, 0.92) 100%), 
+                url('../images/hero-bg.jpg') center center / cover no-repeat;
+    color: #FFFFFF;
+    position: relative;
+    padding: 100px 0 120px 0;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(2, 132, 199, 0.28) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+    filter: blur(50px);
+    pointer-events: none;
+}
+
+.cta-section-banner {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.92) 0%, rgba(15, 23, 42, 0.92) 100%), 
+                url('../images/hero-bg.jpg') center center / cover no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-search-box {
+    background: #FFFFFF;
+    color: var(--text-main);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+    margin-top: -60px;
+    position: relative;
+    z-index: 10;
+    border: 1px solid var(--border-color);
+}
+
+/* Custom Buttons */
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #0369A1;
+    border-color: #0369A1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+.btn-outline-primary {
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.btn-navy {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+}
+
+.btn-navy:hover {
+    background-color: var(--primary-light);
+    color: #FFFFFF;
+}
+
+/* Mobil Card */
+.car-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: #CBD5E1;
+}
+
+.car-card-img-wrapper {
+    position: relative;
+    background: #F1F5F9;
+    height: 220px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.car-card-img-wrapper img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.car-card:hover .car-card-img-wrapper img {
+    transform: scale(1.06);
+}
+
+.car-status-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+}
+
+.car-category-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.car-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px dashed var(--border-color);
+    border-bottom: 1px dashed var(--border-color);
+    margin: 14px 0;
+}
+
+.spec-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--secondary);
+}
+
+.spec-item i {
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+/* Feature & Perk Cards */
+.perk-card {
+    background: #FFFFFF;
+    padding: 30px 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.perk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent-light);
+}
+
+.perk-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--accent-subtle);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+/* How to order steps */
+.step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 auto 16px auto;
+}
+
+/* Testimonial Cards & Horizontal Carousel */
+.testimonial-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    height: 100%;
+    box-shadow: var(--shadow-soft);
+}
+
+.reviews-carousel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.reviews-scroll-container {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 4px 28px 4px;
+    cursor: grab;
+    user-select: none;
+}
+
+.reviews-scroll-container.dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+}
+
+/* Custom Sleek Scrollbar */
+.reviews-scroll-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.reviews-scroll-container::-webkit-scrollbar-track {
+    background: #E2E8F0;
+    border-radius: 10px;
+}
+
+.reviews-scroll-container::-webkit-scrollbar-thumb {
+    background: #0284C7;
+    border-radius: 10px;
+}
+
+.review-slide-card {
+    flex: 0 0 360px;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 28px 24px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.review-slide-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0284C7 0%, #38BDF8 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.review-slide-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 35px -8px rgba(2, 132, 199, 0.22);
+    border-color: #38BDF8;
+}
+
+.review-slide-card:hover::before {
+    opacity: 1;
+}
+
+/* Floating Animated Quote Badge */
+.quote-icon-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(2, 132, 199, 0.1);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    animation: quotePulse 3.5s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.review-slide-card:hover .quote-icon-badge {
+    background: var(--accent);
+    color: #FFFFFF;
+    transform: rotate(15deg) scale(1.15);
+}
+
+@keyframes quotePulse {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Bintang Kelap-Kelip (Star Twinkle Animation) */
+.review-slide-card:hover .star-rating i {
+    animation: starTwinkle 0.8s ease-in-out infinite alternate;
+}
+
+.review-slide-card:hover .star-rating i:nth-child(1) { animation-delay: 0.1s; }
+.review-slide-card:hover .star-rating i:nth-child(2) { animation-delay: 0.2s; }
+.review-slide-card:hover .star-rating i:nth-child(3) { animation-delay: 0.3s; }
+.review-slide-card:hover .star-rating i:nth-child(4) { animation-delay: 0.4s; }
+.review-slide-card:hover .star-rating i:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes starTwinkle {
+    0% { transform: scale(1); filter: brightness(1); }
+    100% { transform: scale(1.22); filter: brightness(1.35); }
+}
+
+/* Tombol Navigasi Geser Kiri / Kanan */
+.review-carousel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: #FFFFFF;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.review-carousel-btn:hover {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+@media (max-width: 767.98px) {
+    .review-slide-card {
+        flex: 0 0 300px;
+        padding: 22px 18px;
+    }
+}
+
+.star-rating {
+    color: #F59E0B;
+}
+
+/* Footer */
+.footer-custom {
+    background-color: var(--primary-dark);
+    color: #94A3B8;
+    padding: 70px 0 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-custom h5 {
+    color: #FFFFFF;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--accent-light);
+}
+
+/* Detail Mobil */
+.car-gallery-main {
+    background: #F1F5F9;
+    border-radius: var(--radius-md);
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+    border: 1px solid var(--border-color);
+}
+
+.car-gallery-main img {
+    max-height: 320px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.booking-summary-card {
+    position: sticky;
+    top: 90px;
+    background: #FFFFFF;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+}
+
+/* Auth Cards */
+.auth-wrapper {
+    min-height: calc(100vh - 160px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 15px;
+}
+
+.auth-card {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-width: 520px;
+    width: 100%;
+}
+
+.auth-header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    padding: 32px 30px;
+    text-align: center;
+}
+
+/* Form inputs */
+.form-control, .form-select {
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid #CBD5E1;
+    font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* ==========================================================================
+   ANIMATIONS & VISUAL SHOWCASE ENHANCEMENTS
+   ========================================================================== */
+
+/* 1. Pulsing Status Indicator Dot */
+.pulse-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #22C55E;
+    margin-right: 6px;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: pulseDot 1.8s infinite;
+}
+
+.pulse-dot.bg-info {
+    background-color: #38BDF8 !important;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+}
+
+@keyframes pulseDot {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/* 2. Hero Background Ambience & Lighting */
+.hero-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-bg-orb.orb-1 {
+    width: 480px;
+    height: 480px;
+    top: -100px;
+    right: -50px;
+    background: radial-gradient(circle, rgba(2, 132, 199, 0.35) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: orbFloat 8s ease-in-out infinite alternate;
+}
+
+.hero-bg-orb.orb-2 {
+    width: 380px;
+    height: 380px;
+    bottom: -60px;
+    left: 10%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
+    animation: orbFloat 10s ease-in-out infinite alternate-reverse;
+}
+
+.hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-20px, 25px) scale(1.08); }
+    100% { transform: translate(25px, -15px) scale(0.95); }
+}
+
+.text-gradient-cyan {
+    background: linear-gradient(135deg, #38BDF8 0%, #BAE6FD 50%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-pill-badge {
+    transition: all 0.3s ease;
+}
+
+.hero-pill-badge:hover {
+    background-color: rgba(2, 132, 199, 0.35) !important;
+    transform: translateY(-2px);
+}
+
+.hero-cta-btn {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-cta-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(2, 132, 199, 0.45) !important;
+}
+
+/* 3. Hero Car Stage (Centerpiece) */
+.hero-car-stage {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    z-index: 2;
+}
+
+.hero-car-glow {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 240px;
+    background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.4) 0%, rgba(2, 132, 199, 0.15) 50%, transparent 75%);
+    filter: blur(35px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: heroGlowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlowPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+.hero-car-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.hero-car-img {
+    width: 100%;
+    max-width: 530px;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    position: relative;
+    z-index: 3;
+    animation: heroCarFloat 3.8s ease-in-out infinite;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+
+.hero-car-img.fade-out {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+}
+
+.hero-car-img.fade-in {
+    opacity: 1;
+    animation: heroCarFloat 3.8s ease-in-out infinite;
+}
+
+.hero-car-shadow {
+    width: 78%;
+    max-width: 440px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.75) 0%, rgba(2, 132, 199, 0.3) 45%, rgba(0, 0, 0, 0) 80%);
+    margin-top: -14px;
+    z-index: 2;
+    animation: heroShadowPulse 3.8s ease-in-out infinite;
+}
+
+@keyframes heroCarFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes heroShadowPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.75;
+    }
+    50% {
+        transform: scale(0.85);
+        opacity: 0.35;
+    }
+}
+
+/* 4. Floating Glassmorphism Badges */
+.hero-floating-badge {
+    position: absolute;
+    z-index: 5;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    border-radius: 14px;
+    padding: 10px 16px;
+    pointer-events: auto;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-floating-badge:hover {
+    border-color: #38BDF8;
+    transform: scale(1.05) !important;
+}
+
+.badge-top-left {
+    top: 20px;
+    left: -15px;
+    animation: badgeFloatA 4.8s ease-in-out infinite;
+}
+
+.badge-bottom-right {
+    bottom: 85px;
+    right: -15px;
+    animation: badgeFloatB 5.2s ease-in-out infinite;
+}
+
+@keyframes badgeFloatA {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+
+@keyframes badgeFloatB {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(10px) rotate(1.5deg); }
+}
+
+.badge-star-circle, .badge-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.badge-star-circle {
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.fs-8 {
+    font-size: 0.75rem;
+}
+
+/* 5. Active Car Info Box */
+.hero-active-car-info {
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 12px 20px;
+    width: 100%;
+    max-width: 490px;
+    margin-top: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    z-index: 4;
+}
+
+/* 6. Hero Car Switcher Buttons */
+.hero-car-switcher {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 510px;
+    z-index: 4;
+}
+
+.hero-switch-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #CBD5E1;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 30px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+}
+
+.hero-switch-btn:hover {
+    background: rgba(2, 132, 199, 0.3);
+    border-color: #38BDF8;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.hero-switch-btn.active {
+    background: #0284C7;
+    border-color: #38BDF8;
+    color: #FFFFFF;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+    transform: translateY(-2px);
+}
+
+/* 7. Stats Counter Banner */
+.stats-counter-banner {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 5;
+    transition: all 0.3s ease;
+}
+
+.stats-counter-banner:hover {
+    box-shadow: 0 15px 35px -10px rgba(2, 132, 199, 0.12);
+}
+
+.stat-box {
+    padding: 12px 10px;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon-wrap {
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover .stat-icon-wrap {
+    transform: scale(1.15) rotate(4deg);
+}
+
+.stat-number-wrap {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.stat-plus {
+    color: var(--accent);
+}
+
+.stat-label {
+    color: #64748B;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* 8. Floating WhatsApp Assistance Widget */
+.floating-whatsapp-widget {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.floating-whatsapp-widget:hover {
+    transform: scale(1.12);
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+}
+
+.wa-pulse-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid #25D366;
+    animation: waPulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes waPulse {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.wa-tooltip-text {
+    position: absolute;
+    right: 72px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.floating-whatsapp-widget:hover .wa-tooltip-text {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ==============================================================
+   RESPONSIVE DESIGN & MOBILE OPTIMIZATIONS (ALL SCREEN SIZES)
+   Mendukung seluruh perangkat HP (iPhone, Samsung, Xiaomi, Oppo, Vivo, dll)
+   ============================================================== */
+
+/* Base Global Mobile Helpers */
+html, body {
+    max-width: 100vw;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Tablet & Mobile Landscape (<= 991.98px) */
+@media (max-width: 991.98px) {
+    /* Navbar Mobile Dropdown Card */
+    .navbar-collapse {
+        background: #0B192C;
+        border-radius: 16px;
+        padding: 16px 20px;
+        margin-top: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+    .navbar-nav .nav-link {
+        padding: 10px 14px !important;
+        border-radius: 10px;
+        font-size: 0.95rem;
+    }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+        background: rgba(255, 255, 255, 0.08);
+    }
+    .navbar-custom .d-flex {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+    }
+    .navbar-custom .d-flex .btn,
+    .navbar-custom .d-flex .dropdown {
+        width: 100%;
+    }
+    .navbar-custom .d-flex .dropdown > button {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 60px 0 85px 0;
+    }
+    .hero-car-stage {
+        min-height: 280px;
+        margin-top: 25px;
+    }
+    .hero-car-img {
+        max-width: 420px;
+        max-height: 220px;
+    }
+    .badge-top-left {
+        left: 0;
+        top: 0;
+    }
+    .badge-bottom-right {
+        right: 0;
+        bottom: 50px;
+    }
+
+    /* Filter Sidebar on Catalog */
+    .filter-sidebar-card {
+        position: static !important;
+        top: auto !important;
+    }
+
+    /* Booking Summary Card on Detail Page */
+    .booking-summary-card {
+        position: static !important;
+        margin-top: 25px;
+    }
+}
+
+/* Mobile Phones (<= 767.98px: Seluruh HP Smartphone) */
+@media (max-width: 767.98px) {
+    /* Prevent iOS auto-zoom on input focus */
+    input, select, textarea, .form-control, .form-select {
+        font-size: 16px !important;
+    }
+
+    /* Container padding on phones */
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Typography & Hero */
+    .hero-section {
+        padding: 45px 0 65px 0 !important;
+    }
+    .hero-section h1 {
+        font-size: clamp(1.65rem, 6.8vw, 2.2rem) !important;
+        line-height: 1.3 !important;
+    }
+    .hero-section .lead {
+        font-size: 0.95rem !important;
+        margin-bottom: 22px;
+    }
+    .hero-pill-badge {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+    .hero-cta-btn,
+    .hero-section .btn-outline-light {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 18px !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Hero Search Box on Mobile */
+    .hero-search-box {
+        padding: 20px 16px !important;
+        border-radius: 18px !important;
+        margin-top: -30px !important;
+    }
+    .hero-search-box h5 {
+        font-size: 1.05rem;
+    }
+    .hero-search-box .btn {
+        height: 46px !important;
+        font-size: 0.95rem;
+    }
+
+    /* Stats Counter Banner on Mobile */
+    .stats-counter-banner {
+        padding: 20px 14px !important;
+    }
+    .stat-number-wrap {
+        font-size: 1.45rem !important;
+    }
+    .stat-label {
+        font-size: 0.78rem !important;
+    }
+    .stat-icon-wrap {
+        font-size: 1.5rem !important;
+    }
+
+    /* Car Cards on Mobile */
+    .car-card {
+        margin-bottom: 15px;
+    }
+    .car-card-img-wrap {
+        height: 165px !important;
+    }
+    .car-card-img-wrap img {
+        max-height: 145px !important;
+    }
+    .car-specs {
+        gap: 6px !important;
+    }
+    .car-specs .spec-item {
+        font-size: 0.75rem !important;
+        padding: 3px 6px !important;
+    }
+
+    /* Reviews Horizontal Swipe Carousel */
+    .review-scroll-container {
+        gap: 14px !important;
+        scroll-padding: 0 16px !important;
+        padding-bottom: 12px !important;
+    }
+    .review-slide-card {
+        flex: 0 0 85% !important;
+        max-width: 310px !important;
+        min-width: 260px !important;
+        padding: 18px 16px !important;
+        scroll-snap-align: start !important;
+    }
+    .review-header-title {
+        font-size: 1.25rem !important;
+    }
+
+    /* Horizontal scrollable tab bars (Riwayat & Pembayaran filters) */
+    .filter-tabs-scroll {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 16px !important;
+        gap: 8px !important;
+        scrollbar-width: none;
+    }
+    .filter-tabs-scroll::-webkit-scrollbar {
+        display: none;
+    }
+    .filter-tabs-scroll .btn {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        font-size: 0.8rem !important;
+        padding: 6px 14px !important;
+    }
+
+    /* Tables in responsive wrappers */
+    .table-responsive {
+        border-radius: 12px;
+        -webkit-overflow-scrolling: touch;
+        margin-bottom: 16px;
+    }
+    .table-custom th, .table-custom td {
+        padding: 10px 12px !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* Auth Card on Mobile */
+    .auth-wrapper {
+        padding: 20px 12px !important;
+    }
+    .auth-card {
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        border-radius: 18px !important;
+    }
+    .auth-header {
+        padding: 24px 16px 20px 16px !important;
+    }
+    .auth-header h4 {
+        font-size: 1.35rem;
+    }
+    .auth-card .p-4, .auth-card .p-md-5 {
+        padding: 20px 16px !important;
+    }
+
+    /* Floating WhatsApp on Mobile */
+    .floating-whatsapp-widget {
+        bottom: 16px !important;
+        right: 16px !important;
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 24px !important;
+    }
+    .floating-whatsapp-widget .wa-tooltip-text {
+        display: none !important;
+    }
+
+    /* Modal on Mobile */
+    .modal-dialog {
+        margin: 12px;
+    }
+}
+
+/* Compact Smartphones (<= 575.98px: iPhone SE, Galaxy A/S series, Oppo/Vivo/Xiaomi) */
+@media (max-width: 575.98px) {
+    .navbar-brand {
+        font-size: 1.15rem !important;
+    }
+    .navbar-brand span {
+        max-width: 180px;
+        display: inline-block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle;
+    }
+    .hero-floating-badge {
+        display: none !important;
+    }
+    .hero-car-stage {
+        min-height: 200px !important;
+        margin-top: 20px !important;
+    }
+    .hero-car-img {
+        max-width: 100% !important;
+        max-height: 160px !important;
+    }
+    .hero-car-glow {
+        width: 220px !important;
+        height: 120px !important;
+    }
+
+    /* Detail Mobil Specs on small mobile */
+    .detail-spec-box {
+        padding: 8px 4px !important;
+    }
+
+    /* Customer Dashboard Stat Cards */
+    .stat-card {
+        padding: 16px 14px !important;
+    }
+    .stat-value {
+        font-size: 1.4rem !important;
+    }
+}
+
+/* Invoices & Print */
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+    }
+    .no-print, .navbar, .footer-custom, .sidebar, .btn {
+        display: none !important;
+    }
+    .print-container {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}

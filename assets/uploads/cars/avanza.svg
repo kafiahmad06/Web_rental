@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="100%">
+  <defs>
+    <!-- Filter Glow -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+
+    <!-- Metallic Paint Gradients -->
+    <linearGradient id="bodyBaseGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="30%" stop-color="#0284C7"/>
+      <stop offset="65%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <linearGradient id="bodySheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.9"/>
+      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#1E293B" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#94A3B8"/>
+      <stop offset="55%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+
+    <linearGradient id="wheelTire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+
+    <radialGradient id="rimCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="40%" stop-color="#94A3B8"/>
+      <stop offset="85%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+
+    <linearGradient id="lightBeam" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="headlightGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#7DD3FC"/>
+      <stop offset="70%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Ambient Underglow -->
+  <ellipse cx="490" cy="425" rx="390" ry="26" fill="#0284C7" opacity="0.35" filter="url(#shadowBlur)"/>
+  <ellipse cx="490" cy="425" rx="340" ry="18" fill="#000000" opacity="0.6" filter="url(#shadowBlur)"/>
+
+  <!-- CAR BODYWORK -->
+  <g id="car-body">
+    <!-- Lower Aerodynamic Splitter / Side Skirt -->
+    <path d="M140 375 L845 375 C855 375 860 370 855 365 L840 355 L160 355 L145 365 Z" fill="#0B1325" />
+    <path d="M160 368 L835 368" stroke="#38BDF8" stroke-width="2.5" opacity="0.8" />
+
+    <!-- Main Silhouette Body Shape -->
+    <path d="M120 350 
+             C 125 315, 145 285, 195 265 
+             L 285 240 
+             L 380 180 
+             C 440 145, 545 135, 640 155 
+             L 730 215 
+             C 775 235, 835 255, 875 280 
+             C 895 295, 905 315, 895 338 
+             L 885 360 
+             C 870 372, 840 375, 810 375 
+             L 755 375 
+             C 745 330, 695 300, 640 305 
+             C 585 310, 545 345, 545 375 
+             L 375 375 
+             C 365 330, 315 300, 260 305 
+             C 205 310, 165 345, 165 375 
+             L 135 375 
+             C 120 375, 115 365, 120 350 Z" 
+          fill="url(#bodyBaseGrad)" />
+
+    <!-- Top Metallic Sheen Reflection -->
+    <path d="M285 240 L380 180 C440 145, 545 135, 640 155 L730 215 C775 235, 835 255, 875 280 C845 270, 775 250, 720 235 L630 175 C540 155, 450 165, 395 195 L300 250 Z" 
+          fill="url(#bodySheen)" />
+
+    <!-- Sculpted Waistline Character Crease -->
+    <path d="M185 275 Q 480 250, 870 290" stroke="#BAE6FD" stroke-width="2.5" opacity="0.6" fill="none" />
+    <path d="M190 280 Q 480 255, 868 295" stroke="#082F49" stroke-width="2" opacity="0.8" fill="none" />
+
+    <!-- Lower Door Crease -->
+    <path d="M375 350 L545 350" stroke="#38BDF8" stroke-width="2" opacity="0.7" />
+    <path d="M375 353 L545 353" stroke="#082F49" stroke-width="1.5" opacity="0.8" />
+
+    <!-- Glass Cabin (Windows) -->
+    <path d="M380 188 
+             L 535 158 
+             C 585 152, 635 168, 665 195 
+             L 715 230 
+             L 320 235 
+             Z" 
+          fill="url(#glassGrad)" />
+
+    <!-- Window Chrome Outer Trim -->
+    <path d="M315 238 L378 185 C440 148, 540 142, 630 160 L722 225 L710 235 L625 170 C540 152, 445 158, 385 192 L325 240 Z" 
+          fill="url(#chromeGrad)" />
+
+    <!-- B & C Pillars (Gloss Black) -->
+    <polygon points="505,163 525,160 520,234 500,234" fill="#0B1325" />
+    <polygon points="615,178 630,183 615,232 600,232" fill="#0B1325" />
+
+    <!-- Aerodynamic Side Mirror -->
+    <g transform="translate(340, 215)">
+      <path d="M0 15 L25 5 C40 2, 55 10, 50 22 C45 32, 25 32, 10 25 Z" fill="#0F172A" />
+      <path d="M5 14 L24 6 C36 4, 48 10, 44 20 Z" fill="url(#bodyBaseGrad)" />
+      <path d="M15 22 L35 20" stroke="#38BDF8" stroke-width="2" />
+    </g>
+
+    <!-- Front Bumper & Modern Dynamic Grille -->
+    <g transform="translate(820, 290)">
+      <!-- Headlight Cluster -->
+      <polygon points="10,5 65,15 50,42 0,30" fill="url(#glassGrad)" stroke="#38BDF8" stroke-width="2" />
+      <!-- LED DRL Blade -->
+      <path d="M15 10 L60 18 L48 36" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none" filter="url(#softGlow)" />
+      <circle cx="35" cy="24" r="8" fill="url(#headlightGlow)" filter="url(#softGlow)" />
+      <!-- Projector Lens -->
+      <circle cx="35" cy="24" r="4" fill="#FFFFFF" />
+      <!-- Lower Fog LED & Aero Vent -->
+      <rect x="15" y="52" width="35" height="10" rx="3" fill="#082F49" stroke="#38BDF8" stroke-width="1.5" />
+      <line x1="20" y1="57" x2="45" y2="57" stroke="#38BDF8" stroke-width="2.5" filter="url(#softGlow)" />
+    </g>
+
+    <!-- Forward Headlight Light Beam Cone -->
+    <polygon points="875,310 960,285 960,370 870,335" fill="url(#lightBeam)" filter="url(#softGlow)" opacity="0.6"/>
+
+    <!-- Rear Tail Light (Modern Smoked Red LED Blade) -->
+    <g transform="translate(125, 275)">
+      <path d="M15 15 L50 20 L40 40 L0 30 Z" fill="#7F1D1D" stroke="#DC2626" stroke-width="1.5" />
+      <path d="M18 20 L45 24 L35 34" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none" filter="url(#softGlow)" />
+    </g>
+
+    <!-- Door Handles (Flush Chrome Accents) -->
+    <rect x="420" y="252" width="28" height="6" rx="3" fill="url(#chromeGrad)" />
+    <rect x="545" y="252" width="28" height="6" rx="3" fill="url(#chromeGrad)" />
+  </g>
+
+  <!-- WHEEL ASSEMBLIES (Front & Rear with machined alloys & sport brakes) -->
+  <!-- REAR WHEEL -->
+  <g transform="translate(260, 365)">
+    <!-- Tire Rubber -->
+    <circle cx="0" cy="0" r="64" fill="url(#wheelTire)" stroke="#1E293B" stroke-width="4" />
+    <circle cx="0" cy="0" r="50" fill="#0B1325" />
+    <!-- Machined Rim Edge -->
+    <circle cx="0" cy="0" r="48" fill="none" stroke="url(#chromeGrad)" stroke-width="3" />
+    <!-- Brake Rotor Disc -->
+    <circle cx="0" cy="0" r="38" fill="#475569" stroke="#64748B" stroke-width="1.5" />
+    <!-- Red Sport Brake Caliper -->
+    <path d="M-15 -35 C-5 -38, 15 -38, 25 -32 L20 -18 C12 -22, -2 -22, -10 -18 Z" fill="#EF4444" filter="url(#softGlow)" />
+    <!-- Rim Spokes (5-Spoke Split Design) -->
+    <g stroke="url(#chromeGrad)" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-44" />
+      <line x1="0" y1="0" x2="42" y2="-14" />
+      <line x1="0" y1="0" x2="26" y2="36" />
+      <line x1="0" y1="0" x2="-26" y2="36" />
+      <line x1="0" y1="0" x2="-42" y2="-14" />
+    </g>
+    <!-- Center Hub Cap -->
+    <circle cx="0" cy="0" r="14" fill="url(#rimCenter)" stroke="#38BDF8" stroke-width="2" />
+    <circle cx="0" cy="0" r="5" fill="#0F172A" />
+  </g>
+
+  <!-- FRONT WHEEL -->
+  <g transform="translate(645, 365)">
+    <!-- Tire Rubber -->
+    <circle cx="0" cy="0" r="64" fill="url(#wheelTire)" stroke="#1E293B" stroke-width="4" />
+    <circle cx="0" cy="0" r="50" fill="#0B1325" />
+    <!-- Machined Rim Edge -->
+    <circle cx="0" cy="0" r="48" fill="none" stroke="url(#chromeGrad)" stroke-width="3" />
+    <!-- Brake Rotor Disc -->
+    <circle cx="0" cy="0" r="38" fill="#475569" stroke="#64748B" stroke-width="1.5" />
+    <!-- Red Sport Brake Caliper -->
+    <path d="M-15 -35 C-5 -38, 15 -38, 25 -32 L20 -18 C12 -22, -2 -22, -10 -18 Z" fill="#EF4444" filter="url(#softGlow)" />
+    <!-- Rim Spokes (5-Spoke Split Design) -->
+    <g stroke="url(#chromeGrad)" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-44" />
+      <line x1="0" y1="0" x2="42" y2="-14" />
+      <line x1="0" y1="0" x2="26" y2="36" />
+      <line x1="0" y1="0" x2="-26" y2="36" />
+      <line x1="0" y1="0" x2="-42" y2="-14" />
+    </g>
+    <!-- Center Hub Cap -->
+    <circle cx="0" cy="0" r="14" fill="url(#rimCenter)" stroke="#38BDF8" stroke-width="2" />
+    <circle cx="0" cy="0" r="5" fill="#0F172A" />
+  </g>
+</svg>

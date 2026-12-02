@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="100%" height="100%">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(10, 10)">
+    <!-- Car & Key Icon -->
+    <rect x="0" y="5" width="50" height="50" rx="12" fill="url(#logoGrad)"/>
+    <path d="M14 36 L17 28 L23 25 L33 25 L37 28 L40 36 Z" fill="#FFFFFF"/>
+    <circle cx="19" cy="38" r="4" fill="#0F172A"/>
+    <circle cx="35" cy="38" r="4" fill="#0F172A"/>
+  </g>
+  <!-- Text -->
+  <text x="75" y="42" font-family="'Plus Jakarta Sans', sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">
+    AUTORIA<tspan fill="#38BDF8">RENT</tspan>
+  </text>
+  <text x="76" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" fill="#94A3B8" letter-spacing="2">
+    PREMIUM CAR RENTAL
+  </text>
+</svg>

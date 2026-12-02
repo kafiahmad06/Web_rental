@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="100%" height="100%">
+  <defs>
+    <filter id="xpanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="xpanShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+
+    <linearGradient id="xpanderPaint" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="30%" stop-color="#64748B"/>
+      <stop offset="70%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <linearGradient id="dynamicShieldChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="480" cy="430" rx="390" ry="24" fill="#0284C7" opacity="0.3" filter="url(#xpanShadow)"/>
+  <ellipse cx="480" cy="430" rx="340" ry="16" fill="#000000" opacity="0.6" filter="url(#xpanShadow)"/>
+
+  <!-- XPANDER BODY -->
+  <g id="xpander-body">
+    <!-- Main Silhouette -->
+    <path d="M120 365 
+             C 125 315, 150 270, 195 250 
+             L 280 230 
+             L 375 168 
+             C 440 145, 560 142, 660 162 
+             L 755 218 
+             C 805 240, 855 258, 885 285 
+             C 900 302, 908 322, 895 348 
+             L 885 368 
+             L 805 370 
+             C 795 325, 755 295, 700 300 
+             C 645 305, 605 340, 605 370 
+             L 385 370 
+             C 375 325, 335 295, 280 300 
+             C 225 305, 185 340, 185 370 
+             Z" 
+          fill="url(#xpanderPaint)" stroke="#475569" stroke-width="2" />
+
+    <!-- Mitsubishi Dynamic Shield Signature Chrome Cheeks -->
+    <path d="M820 235 C 845 250, 855 285, 835 320 L 870 330 C 890 285, 870 240, 835 220 Z" fill="url(#dynamicShieldChrome)" filter="url(#xpanGlow)" />
+
+    <!-- T-Shape LED Headlights (New Xpander Signature) -->
+    <g transform="translate(845, 280)">
+      <path d="M0 10 L35 10 L35 45 L20 45 L20 20 L0 20 Z" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.5" filter="url(#xpanGlow)" />
+      <circle cx="27" cy="30" r="5" fill="#38BDF8" />
+    </g>
+
+    <!-- Floating Roof Effect (Blacked-out D-Pillar) -->
+    <path d="M370 175 L 545 152 C 600 148, 650 162, 680 188 L 735 225 L 310 230 Z" fill="#0F172A" opacity="0.9" />
+    <path d="M225 215 L 295 215 L 285 230 L 220 230 Z" fill="#0F172A" />
+  </g>
+
+  <!-- TWO-TONE MACHINED 17-INCH WHEELS -->
+  <g transform="translate(280, 362)">
+    <circle cx="0" cy="0" r="62" fill="#0F172A" stroke="#334155" stroke-width="4" />
+    <circle cx="0" cy="0" r="48" fill="#1E293B" stroke="url(#dynamicShieldChrome)" stroke-width="2.5" />
+    <g stroke="url(#dynamicShieldChrome)" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-44" />
+      <line x1="0" y1="0" x2="42" y2="-14" />
+      <line x1="0" y1="0" x2="26" y2="36" />
+      <line x1="0" y1="0" x2="-26" y2="36" />
+      <line x1="0" y1="0" x2="-42" y2="-14" />
+    </g>
+    <circle cx="0" cy="0" r="14" fill="#DC2626" />
+  </g>
+
+  <g transform="translate(700, 362)">
+    <circle cx="0" cy="0" r="62" fill="#0F172A" stroke="#334155" stroke-width="4" />
+    <circle cx="0" cy="0" r="48" fill="#1E293B" stroke="url(#dynamicShieldChrome)" stroke-width="2.5" />
+    <g stroke="url(#dynamicShieldChrome)" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-44" />
+      <line x1="0" y1="0" x2="42" y2="-14" />
+      <line x1="0" y1="0" x2="26" y2="36" />
+      <line x1="0" y1="0" x2="-26" y2="36" />
+      <line x1="0" y1="0" x2="-42" y2="-14" />
+    </g>
+    <circle cx="0" cy="0" r="14" fill="#DC2626" />
+  </g>
+</svg>
+

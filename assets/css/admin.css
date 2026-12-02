@@ -1,0 +1,297 @@
+/* ==============================================================
+   AUTORIA CAR RENTAL - ADMIN DASHBOARD STYLESHEET
+   Professional Dark Sidebar & Crisp Clean Content Area
+   ============================================================== */
+
+:root {
+    --sidebar-width: 260px;
+    --sidebar-bg: #0F172A;
+    --sidebar-color: #94A3B8;
+    --sidebar-hover: #1E293B;
+    --sidebar-active-bg: #0284C7;
+    --sidebar-active-color: #FFFFFF;
+    --topbar-height: 70px;
+    --admin-bg: #F8FAFC;
+}
+
+body.admin-body {
+    background-color: var(--admin-bg);
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+/* Sidebar */
+.admin-sidebar {
+    width: var(--sidebar-width);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-color);
+    z-index: 1040;
+    transition: all 0.3s ease;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-sidebar-header {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-sidebar-menu {
+    padding: 18px 12px;
+    flex-grow: 1;
+}
+
+.sidebar-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748B;
+    padding: 12px 14px 6px 14px;
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    color: #94A3B8;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+}
+
+.admin-nav-item i {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+}
+
+.admin-nav-item:hover {
+    background-color: var(--sidebar-hover);
+    color: #FFFFFF;
+}
+
+.admin-nav-item.active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-color);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+/* Main Content Area */
+.admin-main-wrapper {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+/* Top Navbar */
+.admin-topbar {
+    height: var(--topbar-height);
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+}
+
+.admin-content {
+    padding: 28px;
+    flex-grow: 1;
+}
+
+/* Stat Metric Cards */
+.stat-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    padding: 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-icon.blue { background: #E0F2FE; color: #0284C7; }
+.stat-icon.green { background: #DCFCE7; color: #16A34A; }
+.stat-icon.amber { background: #FEF3C7; color: #D97706; }
+.stat-icon.purple { background: #F3E8FF; color: #9333EA; }
+.stat-icon.rose { background: #FFE4E6; color: #E11D48; }
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+    margin-top: 6px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #64748B;
+    font-weight: 600;
+}
+
+/* Table Cards */
+.admin-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.admin-card-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #F1F5F9;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0;
+}
+
+.table-custom th {
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 14px 18px;
+}
+
+.table-custom td {
+    padding: 14px 18px;
+    vertical-align: middle;
+    font-size: 0.9rem;
+    color: #1E293B;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.table-custom tr:hover td {
+    background-color: #F8FAFC;
+}
+
+/* Mobile Responsive Sidebar */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+    .admin-main-wrapper {
+        margin-left: 0;
+    }
+    .admin-content {
+        padding: 18px 14px !important;
+    }
+    .admin-topbar {
+        padding: 0 16px !important;
+    }
+    .admin-sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1035;
+    }
+    .admin-sidebar-overlay.show {
+        display: block;
+    }
+}
+/* Memperjelas frame filter pencarian */
+.filter-container {
+    background: #ffffff;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Memperjelas input pencarian dan dropdown */
+.filter-container .form-control,
+.filter-container .form-select,
+.filter-container .input-group-text {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px;
+}
+
+/* Memperjelas frame tabel */
+.table-container {
+    background: #ffffff;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Garis pemisah tabel */
+.table-container .table th,
+.table-container .table td {
+    border-bottom: 10px solid #dbe2ea;
+}
+
+/* Header tabel */
+.table-container .table thead th {
+    background: #f4f7fb;
+}
+.filter-container .input-group-text {
+    height: 45px;
+    border: 1px solid #cbd5e1 !important;
+    border-right: none !important;
+    border-radius: 12px 0 0 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-container .input-group .form-control {
+    height: 45px;
+    border: 1px solid #cbd5e1 !important;
+    border-left: none !important;
+    border-radius: 0 12px 12px 0 !important;
+    box-shadow: none;
+}
