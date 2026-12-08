@@ -150,7 +150,7 @@ include __DIR__ . '/../includes/header.php';
             </form>
 
             <!-- Card Bantuan Testing Cepat -->
-            <div class="mt-4 p-3 bg-light rounded-3 border">
+            <!-- <div class="mt-4 p-3 bg-light rounded-3 border">
                 <div class="d-flex align-items-center gap-1 mb-2">
                     <i class="bi bi-lightning-charge-fill text-warning"></i>
                     <small class="fw-bold text-dark">Akun Demo Pengujian Cepat:</small>
@@ -163,7 +163,7 @@ include __DIR__ . '/../includes/header.php';
                         <i class="bi bi-person me-1"></i> Pelanggan (budi / user123)
                     </button>
                 </div>
-            </div>
+            </div> -->
 
             <div class="text-center mt-4 pt-2 border-top">
                 <p class="small text-muted mb-0">Belum memiliki akun? <a href="<?= BASE_URL ?>/auth/register.php" class="fw-bold text-primary text-decoration-none">Daftar Akun Baru</a></p>

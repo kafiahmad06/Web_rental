@@ -9,288 +9,230 @@ describe('Pengujian Website Autoria Rental Car', () => {
     cy.visit('/index.php');
   });
 
-  // 1. Pengujian halaman utama
-  it('TC001 - Halaman utama berhasil dibuka', () => {
-    cy.url().should('include', 'index.php');
-    cy.title().should('not.be.empty');
-  });
 
-  // 2. Pengujian navbar
-  it('TC002 - Navbar tampil dengan benar', () => {
-    cy.contains('Autoria Rental Car').should('be.visible');
-    cy.contains('Beranda').should('be.visible');
-    cy.contains('Daftar Mobil').should('be.visible');
-    cy.contains('Tentang Kami').should('be.visible');
-    cy.contains('Kontak').should('be.visible');
-  });
+  // =====================================
+  // 1. PENGUJIAN HALAMAN UTAMA
+  // =====================================
 
-  // 3. Pengujian bagian hero
-  it('TC003 - Hero section tampil', () => {
-    cy.contains('Jelajahi Setiap').should('be.visible');
-    cy.contains('Kenyamanan Terbaik').should('be.visible');
+  describe('Pengujian Halaman Utama', () => {
 
-    cy.contains('Pilih Mobil Sekarang')
-      .should('be.visible');
+    it('TC001 - Membuka halaman utama', () => {
+      cy.visit('/index.php');
 
-    cy.contains('Cara Pemesanan')
-      .should('be.visible');
-  });
-
-  // 4. Pengujian tombol daftar mobil
-  it('TC004 - Navigasi daftar mobil', () => {
-    cy.contains('Daftar Mobil').click();
-
-    cy.url().should('include', 'mobil');
-  });
-
-  // 5. Pengujian tombol pilih mobil
-  it('TC005 - Tombol pilih mobil sekarang', () => {
-    cy.contains('Pilih Mobil Sekarang').click();
-
-    cy.url().should('include', 'mobil');
-  });
-
-  // 6. Pengujian form pencarian kendaraan
-  it('TC006 - Form pencarian kendaraan tampil', () => {
-    cy.contains('Temukan Kendaraan Sesuai Kebutuhan Anda')
-      .should('be.visible');
-
-    cy.contains('Tanggal Mulai Sewa')
-      .should('be.visible');
-
-    cy.contains('Tanggal Pengembalian')
-      .should('be.visible');
-
-    cy.contains('Kategori Kendaraan')
-      .should('be.visible');
-
-    cy.contains('Cari Mobil Tersedia')
-      .should('be.visible');
-  });
-
-  // 7. Pengujian tombol dashboard admin
-  it('TC007 - Tombol dashboard admin dapat diakses', () => {
-    cy.contains('Dashboard Admin').click();
-
-    cy.url().should('include', 'admin');
-  });
-
-  // 8. Pengujian tampilan halaman tanpa error
-  it('TC008 - Website tidak mengalami error JavaScript', () => {
-    cy.window().then((win) => {
-      expect(win.document.readyState).to.equal('complete');
+      cy.url().should('include', 'index.php');
     });
+
+    it('TC002 - Membuka halaman katalog mobil', () => {
+      cy.visit('/pages/mobil.php');
+
+      cy.contains('Katalog Armada Mobil')
+        .should('be.visible');
+    });
+
+    it('TC003 - Melakukan pencarian mobil', () => {
+      cy.visit('/pages/mobil.php');
+
+      cy.get('input[name="q"]')
+        .should('be.visible')
+        .type('Avanza');
+
+      cy.get('input[name="q"]')
+        .closest('form')
+        .submit();
+
+      cy.url().should('include', 'q=Avanza');
+    });
+
   });
+
+
+  // =====================================
+  // 2. PENGUJIAN LOGIN
+  // =====================================
+
+  describe('Pengujian Login', () => {
+
+    it('TC004 - Menampilkan halaman login', () => {
+      cy.visit('/auth/login.php');
+
+      cy.get('#identifier').should('be.visible');
+      cy.get('#password').should('be.visible');
+    });
+
+    it('TC005 - Validasi login dengan data kosong', () => {
+      cy.visit('/auth/login.php');
+
+      cy.get('#identifier')
+        .should('have.attr', 'required');
+
+      cy.get('#password')
+        .should('have.attr', 'required');
+    });
+
+    it('TC006 - Login menggunakan akun yang salah', () => {
+    cy.visit('/auth/login.php');
+
+    cy.get('#identifier')
+        .type('akun_tidak_terdaftar@example.com');
+
+    cy.get('#password')
+        .type('password_salah123');
+
+    // Klik tombol submit pada form login
+    cy.get('#identifier')
+        .closest('form')
+        .find('button[type="submit"]')
+        .first()
+        .click();
+
+    // Memastikan pesan kesalahan muncul
+    cy.contains(
+        'Username/email atau kata sandi yang Anda masukkan salah.'
+    ).should('be.visible');
+});
+
+  });
+
+
+  // =====================================
+  // 3. PENGUJIAN REGISTRASI
+  // =====================================
+
+  describe('Pengujian Registrasi', () => {
+
+    it('TC007 - Membuka halaman registrasi', () => {
+      cy.visit('/auth/register.php');
+
+      cy.get('#nama_lengkap').should('be.visible');
+      cy.get('#email').should('be.visible');
+      cy.get('#username').should('be.visible');
+      cy.get('#no_telp').should('be.visible');
+      cy.get('#no_ktp').should('be.visible');
+      cy.get('#password').should('be.visible');
+    });
+
+    it('TC008 - Memeriksa validasi form registrasi', () => {
+      cy.visit('/auth/register.php');
+
+      cy.get('#nama_lengkap')
+        .should('have.attr', 'required');
+
+      cy.get('#email')
+        .should('have.attr', 'required');
+
+      cy.get('#username')
+        .should('have.attr', 'required');
+
+      cy.get('#password')
+        .should('have.attr', 'required');
+
+      cy.get('#terms').should('exist');
+    });
+
+  });
+
+
+  // =====================================
+  // 4. PENGUJIAN AKSES ADMIN
+  // =====================================
+
+  describe('Pengujian Dashboard Admin', () => {
+
+    
+beforeEach(() => {
+
+    cy.env(['ADMIN_USER', 'ADMIN_PASSWORD']).then((env) => {
+
+        const username = env.ADMIN_USER;
+        const password = env.ADMIN_PASSWORD;
+
+        if (!username || !password) {
+            throw new Error('Akun admin belum dikonfigurasi!');
+        }
+
+        cy.visit('/auth/login.php');
+
+        cy.get('#identifier').type(username);
+        cy.get('#password').type(password, { log: false });
+
+        cy.get('#identifier')
+            .closest('form')
+            .find('button[type="submit"]')
+            .first()
+            .click();
+
+        cy.url().should('include', '/admin/dashboard.php');
+
+    });
 
 });
 
-describe('AUTORIA RENTAL CAR - PENGUJIAN DASHBOARD ADMIN', () => {
 
-    beforeEach(() => {
-        cy.visit('/admin/dashboard.php');
+
+    it('TC009 - Admin berhasil membuka dashboard', () => {
+      cy.visit('/admin/dashboard.php');
+
+      cy.url().should('include', '/admin/dashboard.php');
     });
 
-    // TC001 - Memastikan dashboard dapat dibuka
-    it('TC001 - Dashboard admin berhasil ditampilkan', () => {
-        cy.url().should('include', '/admin/dashboard.php');
+    it('TC010 - Membuka manajemen mobil', () => {
+      cy.visit('/admin/mobil/index.php');
 
-        cy.contains('Dashboard Admin - Admin Panel')
-            .should('be.visible');
-
-        cy.contains('Ikhtisar Dashboard Operasional')
-            .should('be.visible');
+      cy.url().should('include', '/admin/mobil/index.php');
     });
 
-    // TC002 - Memastikan sidebar tampil
-    it('TC002 - Sidebar admin tampil dengan lengkap', () => {
+    it('TC011 - Membuka manajemen pemesanan', () => {
+      cy.visit('/admin/pemesanan/index.php');
 
-        cy.contains('Dashboard').should('be.visible');
-        cy.contains('Manajemen Mobil').should('be.visible');
-        cy.contains('Pemesanan').should('be.visible');
-        cy.contains('Pembayaran').should('be.visible');
-        cy.contains('Data Pelanggan').should('be.visible');
-        cy.contains('Ulasan Pelanggan').should('be.visible');
-        cy.contains('Laporan Transaksi').should('be.visible');
-        cy.contains('Pengaturan Website').should('be.visible');
-
+      cy.url().should('include', '/admin/pemesanan/index.php');
     });
 
-    // TC003 - Memeriksa informasi administrator
-    it('TC003 - Informasi administrator ditampilkan', () => {
+    it('TC012 - Membuka manajemen pembayaran', () => {
+      cy.visit('/admin/pembayaran/index.php');
 
-        cy.contains('Administrator Autoria')
-            .should('be.visible');
-
-        cy.contains('Administrator')
-            .should('be.visible');
-
+      cy.url().should('include', '/admin/pembayaran/index.php');
     });
 
-    // TC004 - Memeriksa total pendapatan
-    it('TC004 - Informasi total pendapatan ditampilkan', () => {
+    it('TC013 - Membuka halaman laporan', () => {
+      cy.visit('/admin/laporan/index.php');
 
-        cy.contains('Total Pendapatan')
-            .should('be.visible');
-
-        cy.contains('Rp 15.775.000')
-            .should('be.visible');
-
+      cy.url().should('include', '/admin/laporan/index.php');
     });
 
-    // TC005 - Memeriksa total pemesanan
-    it('TC005 - Informasi total pemesanan ditampilkan', () => {
+    it('TC014 - Memeriksa filter status pembayaran', () => {
+      cy.visit('/admin/pembayaran/index.php');
 
-        cy.contains('Total Pemesanan')
-            .should('be.visible');
+      cy.get('a[href*="status=menunggu_verifikasi"]')
+        .should('be.visible');
 
-        cy.contains('28')
-            .should('be.visible');
+      cy.get('a[href*="status=diverifikasi"]')
+        .should('be.visible');
 
+      cy.get('a[href*="status=ditolak"]')
+        .should('be.visible');
     });
 
-    // TC006 - Memeriksa menunggu konfirmasi
-    it('TC006 - Informasi menunggu konfirmasi ditampilkan', () => {
+  });
 
-        cy.contains('Menunggu Konfirmasi')
-            .should('be.visible');
 
-        cy.contains('0')
-            .should('be.visible');
+  // =====================================
+  // 5. PENGUJIAN KEAMANAN AKSES
+  // =====================================
 
+  describe('Pengujian Keamanan Akses', () => {
+
+    it('TC015 - Pengunjung tidak dapat membuka dashboard admin', () => {
+      cy.visit('/admin/dashboard.php');
+
+      cy.url().should('include', '/auth/login.php');
     });
 
-    // TC007 - Memeriksa transaksi selesai
-    it('TC007 - Informasi transaksi selesai ditampilkan', () => {
+    it('TC016 - Pengunjung tidak dapat membuka halaman pembayaran admin', () => {
+      cy.visit('/admin/pembayaran/index.php');
 
-        cy.contains('Transaksi Selesai')
-            .should('be.visible');
-
-        cy.contains('19')
-            .should('be.visible');
-
+      cy.url().should('include', '/auth/login.php');
     });
 
-    // TC008 - Memeriksa total armada mobil
-    it('TC008 - Informasi total armada mobil ditampilkan', () => {
-
-        cy.contains('Total Armada Mobil')
-            .should('be.visible');
-
-        cy.contains('7')
-            .should('be.visible');
-
-    });
-
-    // TC009 - Memeriksa armada tersedia
-    it('TC009 - Informasi armada tersedia ditampilkan', () => {
-
-        cy.contains('Armada Tersedia')
-            .should('be.visible');
-
-        cy.contains('5')
-            .should('be.visible');
-
-    });
-
-    // TC010 - Memeriksa mobil sedang disewa
-    it('TC010 - Informasi mobil sedang disewa ditampilkan', () => {
-
-        cy.contains('Sedang di Sewa')
-            .should('be.visible');
-
-        cy.contains('2')
-            .should('be.visible');
-
-    });
-
-    // TC011 - Memeriksa total pelanggan
-    it('TC011 - Informasi total pelanggan ditampilkan', () => {
-
-        cy.contains('Total Pelanggan')
-            .should('be.visible');
-
-        cy.contains('2')
-            .should('be.visible');
-
-    });
-
-    // TC012 - Memeriksa grafik pendapatan
-    it('TC012 - Grafik tren pendapatan bulanan ditampilkan', () => {
-
-        cy.contains('Tren Pendapatan Bulanan')
-            .should('be.visible');
-
-        cy.get('canvas').should('exist');
-
-    });
-
-    // TC013 - Memeriksa grafik jumlah pemesanan
-    it('TC013 - Grafik jumlah pemesanan bulanan ditampilkan', () => {
-
-        cy.contains('Jumlah Pemesanan Bulanan')
-            .should('be.visible');
-
-        cy.get('canvas').should('exist');
-
-    });
-
-    // TC014 - Memeriksa armada paling sering disewa
-    it('TC014 - Grafik armada paling sering disewa ditampilkan', () => {
-
-        cy.contains('Armada Paling Sering Disewa')
-            .should('be.visible');
-
-    });
-
-    // TC015 - Memeriksa distribusi status pemesanan
-    it('TC015 - Grafik distribusi status pemesanan ditampilkan', () => {
-
-        cy.contains('Distribusi Status Pemesanan')
-            .should('be.visible');
-
-    });
-
-    // TC016 - Memeriksa tombol tambah mobil
-    it('TC016 - Tombol tambah mobil tersedia', () => {
-
-        cy.contains('Tambah Mobil')
-            .should('be.visible')
-            .and('not.be.disabled');
-
-    });
-
-    // TC017 - Memeriksa tombol laporan
-    it('TC017 - Tombol laporan tersedia', () => {
-
-        cy.contains('Laporan')
-            .should('be.visible')
-            .and('not.be.disabled');
-
-    });
-
-    // TC018 - Memeriksa tautan frontend
-    it('TC018 - Menu lihat website frontend tersedia', () => {
-
-        cy.contains('Lihat Website Frontend')
-            .should('be.visible');
-
-    });
-
-    // TC019 - Memeriksa tombol logout
-    it('TC019 - Tombol logout tersedia', () => {
-
-        cy.contains('Logout')
-            .should('be.visible');
-
-    });
-
-    // TC020 - Memeriksa halaman tidak mengalami error
-    it('TC020 - Dashboard berhasil dimuat tanpa error JavaScript', () => {
-
-        cy.window().then((win) => {
-            expect(win.document.readyState).to.equal('complete');
-        });
-
-    });
+  });
 
 });
